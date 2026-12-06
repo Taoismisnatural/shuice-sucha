@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>税策速查 · 税务政策速查包</title>
+  <meta name="description" content="备考税法一整理的税务政策速查工具：138 条政策要点、336 条实务问答，按税种与场景检索，每条附官方原文链接。">
+  <meta name="theme-color" content="#f7f2e8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a4372e'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23fff' font-family='serif'%3E%E7%A8%8E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./" aria-label="税策速查首页">
+          <span class="seal" aria-hidden="true">税</span>
+          <span class="brand-text">
+            <strong>税策速查</strong>
+            <em>税务政策速查包</em>
+          </span>
+        </a>
+        <div class="topbar-meta">
+          <span class="chip">2026.12 版</span>
+          <span class="chip chip-ghost" id="topCount">政策 · 问答</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="favBtn" type="button">收藏 <span class="num" id="favCount">0</span></button>
+          <button class="btn btn-ghost" id="printBtn" type="button">打印</button>
+          <button class="btn btn-ghost" id="aboutBtn" type="button">说明</button>
+          <button class="btn btn-primary" id="buyBtn" type="button" hidden>解锁完整版</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">TAX POLICY QUICK REFERENCE · 2026</p>
+        <h1>把税法条文，<span class="accent">变成能直接查的答案</span></h1>
+        <p class="lede">
+          备考税法一时整理的 <strong id="heroPolicy">138</strong> 条政策要点与
+          <strong id="heroScenario">336</strong> 条实务问答。按税种、场景、关键词检索，每条都能回到官方原文。
+        </p>
+        <div class="searchbox">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+          <label class="sr-only" for="searchInput">搜索政策与问答</label>
+          <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="搜索税种、文号、关键词，如：年终奖、跨境电商、滞纳金">
+          <kbd>/</kbd>
+        </div>
+        <div class="quick" id="quickTags">
+          <span class="quick-label">试试</span>
+          <button type="button" data-q="增值税">增值税</button>
+          <button type="button" data-q="个人所得税">个人所得税</button>
+          <button type="button" data-q="企业所得税">企业所得税</button>
+          <button type="button" data-q="印花税">印花税</button>
+          <button type="button" data-q="年终奖">年终奖</button>
+          <button type="button" data-q="跨境电商">跨境电商</button>
+          <button type="button" data-q="汇算清缴">汇算清缴</button>
+          <button type="button" data-q="滞纳金">滞纳金</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="side-block">
+          <div class="side-title">内容库</div>
+          <div class="seg" id="typeSeg" role="tablist" aria-label="内容库切换">
+            <button type="button" data-type="policy" role="tab" aria-selected="true">政策库 <b>0</b></button>
+            <button type="button" data-type="scenario" role="tab" aria-selected="false">问答库 <b>0</b></button>
+            <button type="button" data-type="fav" role="tab" aria-selected="false">收藏 <b>0</b></button>
+          </div>
+        </div>
+
+        <div class="side-block" id="catBlock">
+          <div class="side-title">
+            按分类筛选
+            <button type="button" class="reset" id="resetFilter">重置</button>
+          </div>
+          <nav class="cat-list" id="catList" aria-label="分类筛选"></nav>
+        </div>
+
+        <div class="side-note" id="sideNote">
+          <p>全部内容均整理自财政部、国家税务总局、国务院等公开文件，每条附官方原文链接，便于核对。</p>
+        </div>
+      </aside>
+
+      <section class="content">
+        <div class="content-head">
+          <div>
+            <h2 id="listTitle">政策库</h2>
+            <p class="list-meta" id="listMeta"></p>
+          </div>
+          <div class="sort-wrap">
+            <label for="sortSelect">排序</label>
+            <select id="sortSelect">
+              <option value="default">默认顺序</option>
+              <option value="date-desc">施行日期 · 新到旧</option>
+              <option value="date-asc">施行日期 · 旧到新</option>
+              <option value="title">标题排序</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="cards" id="cards"></div>
+
+        <div class="empty" id="empty" hidden>
+          <div class="empty-mark">空</div>
+          <p id="emptyText">没有找到匹配的内容。</p>
+          <button type="button" class="btn btn-outline" id="emptyReset">清空筛选条件</button>
+        </div>
+
+        <div class="load-more-wrap">
+          <button type="button" class="btn btn-outline" id="loadMore" hidden>加载更多</button>
+          <p class="load-note" id="loadNote"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p class="footer-brand"><span class="seal seal-sm" aria-hidden="true">税</span> 税策速查 · 税务政策速查包</p>
+        <p class="fine" id="footCount"></p>
+        <p class="fine">内容整理自财政部、国家税务总局、国务院等公开文件，每条附原文链接。本工具仅供学习与备考参考，不构成税务或法律意见；实际办税请以主管税务机关口径为准。</p>
+        <p class="fine">数据版本 <span id="footDate">—</span> · <button type="button" class="link-btn" id="footAbout">内容说明</button></p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="dialog" id="aboutDialog">
+    <div class="dialog-head">
+      <h3>内容说明</h3>
+      <button type="button" class="icon-btn" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="dialog-body">
+      <p>本工具面向税法备考与日常办税速查，收录两套内容：</p>
+      <ul class="plain-list">
+        <li><strong>政策库</strong>：税收法律、行政法规、部门规章与重要公告的要点提炼，含文号、发布机关、施行日期与有效性说明。</li>
+        <li><strong>问答库</strong>：按真实办税场景整理的实务问答，覆盖个税、企业所得税、增值税、跨境电商、直播电商、建筑劳务、房屋租赁等。</li>
+      </ul>
+      <p>所有条目均附官方原文链接，点击卡片底部「查看原文」即可核对。政策会更新，建议以最新官方文件与主管税务机关口径为准。</p>
+      <p class="muted">内容仅用于学习参考，不构成税务、法律或投资意见。</p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-primary" data-close>知道了</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="saleDialog">
+    <div class="dialog-head">
+      <h3>获取完整版</h3>
+      <button type="button" class="icon-btn" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="dialog-body" id="saleBody"></div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
